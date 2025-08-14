@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>草地婚礼 | 当日流程</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #FDFBF8;
+        }
+        .timeline-item:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 1.25rem;
+            top: 2.5rem;
+            bottom: -1.5rem;
+            width: 2px;
+            background-color: #DCD3C9;
+            transform: translateX(-50%);
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 1.25rem;
+            top: 1rem;
+            height: 1rem;
+            width: 1rem;
+            border-radius: 9999px;
+            border: 2px solid #DCD3C9;
+            background-color: #FDFBF8;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+        .filter-btn.active {
+            background-color: #C89F91;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        [data-view] {
+            display: none; /* Hide all views by default */
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <div class="container mx-auto max-w-4xl p-4 sm:p-8">
+
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-800 tracking-wider">草地婚礼</h1>
+            <p class="text-lg text-gray-500 mt-2">当日流程时刻表</p>
+        </header>
+
+        <div id="filter-container" class="sticky top-0 z-20 bg-[#FDFBF8]/90 backdrop-blur-sm py-4 mb-8">
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-4">
+                <button data-filter="guests" class="filter-btn active px-4 py-2 text-sm sm:text-base font-semibold rounded-full bg-white border border-gray-200 hover:bg-gray-100 transition-all duration-300 shadow-sm">🎉 宾客</button>
+                <button data-filter="couple" class="filter-btn px-4 py-2 text-sm sm:text-base font-semibold rounded-full bg-white border border-gray-200 hover:bg-gray-100 transition-all duration-300 shadow-sm">👰 新人</button>
+                <button data-filter="parents" class="filter-btn px-4 py-2 text-sm sm:text-base font-semibold rounded-full bg-white border border-gray-200 hover:bg-gray-100 transition-all duration-300 shadow-sm">👨‍👩‍👧‍👦 新人父母</button>
+                <button data-filter="staff" class="filter-btn px-4 py-2 text-sm sm:text-base font-semibold rounded-full bg-white border border-gray-200 hover:bg-gray-100 transition-all duration-300 shadow-sm">📋 工作人员</button>
+                <button data-filter="all" class="filter-btn px-4 py-2 text-sm sm:text-base font-semibold rounded-full bg-white border border-gray-200 hover:bg-gray-100 transition-all duration-300 shadow-sm">全部流程</button>
+            </div>
+        </div>
+
+        <main id="timeline-container">
+            <!-- This section is the same for all views -->
+            <div class="timeline-section" data-roles="staff couple parents">
+                <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    8:00 - 11:00 <span class="font-medium">清晨准备</span>
+                </h2>
+                <div class="space-y-8">
+                    <div class="timeline-item relative pl-10" data-role="staff">
+                        <div class="timeline-dot"></div>
+                        <p class="font-bold text-gray-500">8:00</p>
+                        <h3 class="font-semibold text-lg">💼 工作人员到位</h3>
+                        <p class="text-gray-600">化妆师、摄影师、场地布置团队到达指定地点，开始准备工作。</p>
+                    </div>
+                    <div class="timeline-item relative pl-10" data-role="couple">
+                        <div class="timeline-dot"></div>
+                        <p class="font-bold text-gray-500">8:00 - 10:30</p>
+                        <h3 class="font-semibold text-lg">💄 新娘妆造</h3>
+                        <p class="text-gray-600">新娘开始化妆和发型设计，此造型将用于敬茶和仪式环节。</p>
+                    </div>
+                    <div class="timeline-item relative pl-10" data-role="couple">
+                        <div class="timeline-dot"></div>
+                        <p class="font-bold text-gray-500">9:30 - 10:30</p>
+                        <h3 class="font-semibold text-lg">🤵‍♂️ 新郎换装</h3>
+                        <p class="text-gray-600">新郎洗漱、用餐，并更换婚礼礼服。</p>
+                    </div>
+                    <div class="timeline-item relative pl-10" data-role="parents staff">
+                        <div class="timeline-dot"></div>
+                        <p class="font-bold text-gray-500">10:00 - 11:00</p>
+                        <h3 class="font-semibold text-lg">💅 母亲妆发</h3>
+                        <p class="text-gray-600">化妆师为新郎母亲和新娘母亲做妆发造型。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Non-Guest View: 11:00 - 13:00 -->
+            <div class="timeline-section mt-12" data-view="non-guest" data-roles="couple parents staff guests">
+                <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    11:00 - 13:00 <span class="font-medium">敬茶及午餐</span>
+                </h2>
+                <div class="space-y-8">
+                    <div class="timeline-item relative pl-10" data-role="couple parents staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">11:00 - 11:30</p><h3 class="font-semibold text-lg">🍵 敬茶仪式</h3><p class="text-gray-600">新人向双方父母敬茶。摄影师全程记录。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">11:00 - 13:00</p><h3 class="font-semibold text-lg">🧳 宾客抵达 & 午餐</h3><p class="text-gray-600">宾客陆续抵达民宿，办理入住并享用西式午餐。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">12:00</p><h3 class="font-semibold text-lg">✅ 场地布置完成</h3><p class="text-gray-600">主仪式区及甜品台、饮料台布置完成。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">12:00 - 13:00</p><h3 class="font-semibold text-lg">🍽️ 新人休息用午餐</h3><p class="text-gray-600">新人在房间内稍作休息并享用午餐。</p></div>
+                </div>
+            </div>
+
+            <!-- Non-Guest View: 13:00 - 15:00 -->
+            <div class="timeline-section mt-12" data-view="non-guest" data-roles="guests staff couple">
+                <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    13:00 - 15:00 <span class="font-medium">妆造和彩排</span>
+                </h2>
+                <div class="space-y-8">
+                    <div class="timeline-item relative pl-10" data-role="guests"><div class="timeline-dot"></div><p class="font-bold text-gray-500">13:00 - 14:00</p><h3 class="font-semibold text-lg">🛌 宾客休息</h3><p class="text-gray-600">宾客在各自房间休息，整理着装，为仪式做准备。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">13:00 - 14:00</p><h3 class="font-semibold text-lg">rehearse 仪式彩排</h3><p class="text-gray-600">司仪与新人在仪式区进行简单流程彩排。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">14:00</p><h3 class="font-semibold text-lg">🎨 活动区开放</h3><p class="text-gray-600">酒水、点心台开放，手工香囊、漆扇、Photo Booth等活动开始。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">14:00 - 15:00</p><h3 class="font-semibold text-lg">💄 妆造准备</h3><p class="text-gray-600">新人在仪式前进行最后的妆造准备和补妆。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="guests"><div class="timeline-dot"></div><p class="font-bold text-gray-500">14:30 - 15:00</p><h3 class="font-semibold text-lg">📸 宾客互动</h3><p class="text-gray-600">宾客自由参与各项手工活动，或在 Photo Booth 拍照。</p></div>
+                </div>
+            </div>
+            
+            <!-- Guest View: 11:00 -->
+            <div class="timeline-section mt-12" data-view="guest" data-roles="couple parents staff guests">
+                <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    上午11点 <span class="font-medium">入住酒店</span>
+                </h2>
+                 <div class="space-y-8">
+                    <div class="timeline-item relative pl-10" data-role="couple parents staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">11:00 - 11:30</p><h3 class="font-semibold text-lg">🍵 敬茶仪式</h3><p class="text-gray-600">新人向双方父母敬茶。摄影师全程记录。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">11:00 - 13:00</p><h3 class="font-semibold text-lg">🧳 宾客抵达 & 午餐</h3><p class="text-gray-600">宾客陆续抵达民宿，办理入住并享用西式午餐。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">12:00</p><h3 class="font-semibold text-lg">✅ 场地布置完成</h3><p class="text-gray-600">主仪式区及甜品台、饮料台布置完成。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">12:00 - 13:00</p><h3 class="font-semibold text-lg">🍽️ 新人休息用午餐</h3><p class="text-gray-600">新人在房间内稍作休息并享用午餐。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="guests"><div class="timeline-dot"></div><p class="font-bold text-gray-500">13:00 - 14:00</p><h3 class="font-semibold text-lg">🛌 宾客休息</h3><p class="text-gray-600">宾客在各自房间休息，整理着装，为仪式做准备。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">13:00 - 14:00</p><h3 class="font-semibold text-lg">rehearse 仪式彩排</h3><p class="text-gray-600">司仪与新人在仪式区进行简单流程彩排。</p></div>
+                </div>
+            </div>
+
+            <!-- Guest View: 14:00 -->
+            <div class="timeline-section mt-12" data-view="guest" data-roles="guests staff couple">
+                <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    下午2点 <span class="font-medium">预热活动</span>
+                </h2>
+                <div class="space-y-8">
+                    <div class="timeline-item relative pl-10" data-role="guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">14:00</p><h3 class="font-semibold text-lg">🎨 活动区开放</h3><p class="text-gray-600">酒水、点心台开放，手工香囊、漆扇、Photo Booth等活动开始。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">14:00 - 15:00</p><h3 class="font-semibold text-lg">💄 妆造准备</h3><p class="text-gray-600">新人在仪式前进行最后的妆造准备和补妆。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="guests"><div class="timeline-dot"></div><p class="font-bold text-gray-500">14:30 - 15:00</p><h3 class="font-semibold text-lg">📸 宾客互动</h3><p class="text-gray-600">宾客自由参与各项手工活动，或在 Photo Booth 拍照。</p></div>
+                </div>
+            </div>
+
+            <!-- Non-Guest View: 15:00 - 16:00 -->
+            <div class="timeline-section mt-12" data-view="non-guest" data-roles="couple parents guests staff">
+                <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    15:00 - 16:00 <span class="font-medium">草地仪式及合影</span>
+                </h2>
+                <div class="space-y-8">
+                    <div class="timeline-item relative pl-10" data-role="guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">14:45</p><h3 class="font-semibold text-lg">🪑 宾客入座</h3><p class="text-gray-600">司仪引导宾客到仪式区入座，准备观礼。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple parents guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">15:00 - 15:30</p><h3 class="font-semibold text-lg">💍 婚礼仪式</h3><p class="text-gray-600">仪式正式开始，包括新人入场、宣誓、交换戒指等环节。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple parents guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">15:30 - 16:00</p><h3 class="font-semibold text-lg">📷 合影留念</h3><p class="text-gray-600">仪式结束后，拍摄大合照及分组照。</p></div>
+                </div>
+            </div>
+
+            <!-- Guest View: 15:00 -->
+            <div class="timeline-section mt-12" data-view="guest" data-roles="couple parents guests staff">
+                <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    下午3点 <span class="font-medium">婚礼仪式</span>
+                </h2>
+                <div class="space-y-8">
+                    <div class="timeline-item relative pl-10" data-role="guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">14:45</p><h3 class="font-semibold text-lg">🪑 宾客入座</h3><p class="text-gray-600">司仪引导宾客到仪式区入座，准备观礼。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple parents guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">15:00 - 15:30</p><h3 class="font-semibold text-lg">💍 婚礼仪式</h3><p class="text-gray-600">仪式正式开始，包括新人入场、宣誓、交换戒指等环节。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple parents guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">15:30 - 16:00</p><h3 class="font-semibold text-lg">📷 合影留念</h3><p class="text-gray-600">仪式结束后，拍摄大合照及分组照。</p></div>
+                </div>
+            </div>
+
+            <!-- Non-Guest View: 16:00 - 22:00 -->
+            <div class="timeline-section mt-12" data-view="non-guest" data-roles="guests couple staff">
+                <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    16:00 - 22:00 <span class="font-medium">自由活动及晚宴</span>
+                </h2>
+                <div class="space-y-8">
+                    <div class="timeline-item relative pl-10" data-role="guests couple"><div class="timeline-dot"></div><p class="font-bold text-gray-500">16:00 - 18:00</p><h3 class="font-semibold text-lg">🚶‍♀️ 自由活动</h3><p class="text-gray-600">宾客在民宿以及附近景点自由活动或者回房休息</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">16:00 - 18:00</p><h3 class="font-semibold text-lg">👗 新娘晚宴妆造</h3><p class="text-gray-600">化妆师为新娘更换晚宴造型 (约2小时)。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">18:00</p><h3 class="font-semibold text-lg">🍽️ 晚宴开始</h3><p class="text-gray-600">宾客入席，新人入场，晚宴正式开始。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">20:00</p><h3 class="font-semibold text-lg">👋 摄影师离场</h3><p class="text-gray-600">摄影师完成拍摄任务后离场。</p></div>
+                </div>
+            </div>
+            
+            <!-- Non-Guest View: 22:00 onwards -->
+             <div class="timeline-section mt-12" data-view="non-guest" data-roles="couple guests staff">
+                 <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    22:00 - 结束 <span class="font-medium">篝火宵夜派对</span>
+                </h2>
+                <div class="space-y-8">
+                     <div class="timeline-item relative pl-10" data-role="couple guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">22:00</p><h3 class="font-semibold text-lg">🔥 宵夜烧烤</h3><p class="text-gray-600">享用烤全羊和烧烤，在星空下继续畅谈欢笑。</p></div>
+                </div>
+            </div>
+
+            <!-- Guest View: 16:00 -->
+            <div class="timeline-section mt-12" data-view="guest" data-roles="guests couple staff">
+                <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    下午4点 <span class="font-medium">自由活动</span>
+                </h2>
+                <div class="space-y-8">
+                    <div class="timeline-item relative pl-10" data-role="guests couple"><div class="timeline-dot"></div><p class="font-bold text-gray-500">16:00 - 18:00</p><h3 class="font-semibold text-lg">🚶‍♀️ 自由活动</h3><p class="text-gray-600">宾客在民宿以及附近景点自由活动或者回房休息</p></div>
+                    <div class="timeline-item relative pl-10" data-role="couple staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">16:00 - 18:00</p><h3 class="font-semibold text-lg">👗 新娘晚宴妆造</h3><p class="text-gray-600">化妆师为新娘更换晚宴造型 (约2小时)。</p></div>
+                </div>
+            </div>
+
+            <!-- Guest View: 18:00 -->
+            <div class="timeline-section mt-12" data-view="guest" data-roles="couple guests staff">
+                <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    晚上6点 <span class="font-medium">婚礼晚宴</span>
+                </h2>
+                <div class="space-y-8">
+                    <div class="timeline-item relative pl-10" data-role="couple guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">18:00</p><h3 class="font-semibold text-lg">🍽️ 晚宴开始</h3><p class="text-gray-600">宾客入席，新人入场，晚宴正式开始。</p></div>
+                    <div class="timeline-item relative pl-10" data-role="staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">20:00</p><h3 class="font-semibold text-lg">👋 摄影师离场</h3><p class="text-gray-600">摄影师完成拍摄任务后离场。</p></div>
+                </div>
+            </div>
+
+            <!-- Guest View: 20:00 -->
+            <div class="timeline-section mt-12" data-view="guest" data-roles="couple guests staff">
+                 <h2 class="text-2xl font-bold text-[#C89F91] mb-6 pl-10 relative">
+                    <span class="timeline-dot" style="background-color: #C89F91;"></span>
+                    晚上8点 <span class="font-medium">After Party</span>
+                </h2>
+                <div class="space-y-8">
+                     <div class="timeline-item relative pl-10" data-role="couple guests staff"><div class="timeline-dot"></div><p class="font-bold text-gray-500">20:00</p><h3 class="font-semibold text-lg">🎉 After Party</h3><p class="text-gray-600">晚宴后派对开始，尽情享受音乐和欢乐时光！</p></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="text-center mt-12 pt-8 border-t border-gray-200">
+            <p class="text-gray-600">祝您可以和我们一起度过轻松愉快的一天</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const timelineSections = document.querySelectorAll('.timeline-section'); 
+            const viewSections = document.querySelectorAll('[data-view]');
+
+            const applyFilter = (filterValue) => {
+                const isGuestView = filterValue === 'guests';
+                
+                viewSections.forEach(section => {
+                    if (section.dataset.view === 'guest' && isGuestView) {
+                        section.style.display = 'block';
+                    } else if (section.dataset.view === 'non-guest' && !isGuestView) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+
+                timelineSections.forEach(section => {
+                    const isSectionVisibleFromView = section.style.display !== 'none';
+                    if (!isSectionVisibleFromView && section.dataset.view) {
+                        return;
+                    }
+                
+                    const items = section.querySelectorAll('.timeline-item');
+                    let hasVisibleItems = false;
+
+                    items.forEach(item => {
+                        const itemRoles = item.dataset.role.split(' ');
+                        if (filterValue === 'all' || itemRoles.includes(filterValue)) {
+                            item.style.display = 'block';
+                            hasVisibleItems = true;
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                    
+                    const sectionRoles = section.dataset.roles ? section.dataset.roles.split(' ') : [];
+                    if (!hasVisibleItems || (filterValue !== 'all' && !sectionRoles.includes(filterValue))) {
+                         section.style.display = 'none';
+                    } else {
+                         if (!section.dataset.view || (section.dataset.view === 'guest' && isGuestView) || (section.dataset.view === 'non-guest' && !isGuestView) ){
+                             section.style.display = 'block';
+                         }
+                    }
+                });
+            };
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const filter = this.dataset.filter;
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    applyFilter(filter);
+                });
+            });
+
+            const initialActiveButton = document.querySelector('.filter-btn.active');
+            if (initialActiveButton) {
+                applyFilter(initialActiveButton.dataset.filter);
+            }
+        });
+    </script>
+
+</body>
+</html>
+
